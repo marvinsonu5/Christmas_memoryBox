@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas Memory Box - TV</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #071f19, #064e3b);
+            color: white;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #ffd700;
+            font-size: 42px;
+        }
+
+        .tv-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .tv-card {
+            background: rgba(255,255,255,0.12);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tv-card h2 {
+            color: #ffd700;
+        }
+
+        .tv-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 700px) {
+            .tv-container {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+        }
+
+     /* Realistic Christmas Tree */
+
+.wish-tree {
+    position: relative;
+    background: #073b29;
+    min-height: 550px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.tree-star {
+    font-size: 55px;
+    z-index: 5;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+.tree-body {
+    width: 380px;
+    height: 350px;
+    position: relative;
+}
+
+.branch {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        135deg,
+        #42d66b,
+        #087b36,
+        #034d28
+    );
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    border-radius: 15px;
+}
+
+.branch-one {
+    width: 150px;
+    height: 110px;
+    top: 0;
+}
+
+.branch-two {
+    width: 230px;
+    height: 140px;
+    top: 65px;
+}
+
+.branch-three {
+    width: 310px;
+    height: 170px;
+    top: 120px;
+}
+
+.branch-four {
+    width: 380px;
+    height: 190px;
+    top: 170px;
+}
+#treeOrnaments {
+    position: absolute;
+    top: 170px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 340px;
+    height: 330px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    gap: 12px;
+
+    z-index: 5;
+}
+
+.wish-ornament {
+    pointer-events: auto;
+    margin: 0;
+}
+
+/* Christmas Hanging Quote Cards */
+
+ .wish-ornament {
+    width: 85px;
+    min-height: 65px;
+    padding: 8px 6px;
+    margin: 10px;
+    background: linear-gradient(
+        135deg,
+        #ffe6a3,
+        #d99b50
+    );
+    color: #42250e;
+    border: 2px solid #a96b32;
+    border-radius: 10px;
+    font-size: 12px;    
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #0008;
+   
+}
+
+/* Hanging string */
+
+.wish-ornament::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: gold;
+    top: -11px;
+    left: 50%;
+}
+
+/* Card hover effect */
+
+.wish-ornament:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px gold;
+}
+
+/* Golden Christmas Fairy Lights */
+
+.wish-tree {
+    background-image:
+        radial-gradient(circle, #a0ffc3 2px, transparent 4px),
+        radial-gradient(circle, #00eeff 2px, transparent 4px),
+        radial-gradient(circle, #fff0b3 2px, transparent 4px);
+
+    background-size: 55px 65px, 75px 85px, 95px 70px;
+    background-position: 10px 15px, 30px 25px, 45px 10px;
+}
+
+/* Glowing light effect */
+
+.tree-layer {
+    filter: drop-shadow(0 0 5px #18d6ad);
+}
+
+.tree-trunk {
+    width: 65px;
+    height: 95px;
+    background: linear-gradient(
+        135deg,
+        #99552d,
+        #542713
+    );
+    border-radius: 5px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: block;
+  
+}
+    </style>
+    
+   
+
+     
+
+</head>
+
+<body>
+
+    <header>
+        <h1>🎄 Christmas Memory Box 🎄</h1>
+        <h2>Celebrate Love, Joy & Friendship ❤️</h2>
+    </header>
+
+   <main class="tv-container">
+
+    <section class="tv-card">
+        <h2>🏆 Leaderboard</h2>
+        <div id="tvLeaderboard"></div>
+    </section>
+
+    
+    <section class="tv-card">
+    <h2>🎄 Christmas Wish Tree</h2>
+     <div id="wishTree" class="wish-tree">
+
+    <div class="tree-star">⭐</div>
+
+    <div class="tree-body">
+        <div class="branch branch-one"></div>
+        <div class="branch branch-two"></div>
+        <div class="branch branch-three"></div>
+        <div class="branch branch-four"></div>
+    </div>
+
+    <div id="treeOrnaments"></div>
+
+    <div class="tree-trunk"></div>
+
+</div>
+</section>
+
+</main>
+
+    <script>
+
+        function updateTV() {
+
+            const leaderboard =
+                JSON.parse(localStorage.getItem("christmasLeaderboard")) || [];
+
+            const wishes =
+                JSON.parse(localStorage.getItem("christmasWishes")) || [];
+
+            const leaderboardBox =
+                document.getElementById("tvLeaderboard");
+
+            const wishesBox =
+                document.getElementById("treeOrnaments");
+
+            leaderboardBox.innerHTML = "";
+            wishesBox.innerHTML = "";
+
+            leaderboard
+                .slice(0, 10)
+                .forEach((player, index) => {
+
+                    const item = document.createElement("div");
+                    item.className = "tv-item";
+
+                    item.textContent =
+                        `${index + 1}. ${player.name} — ${player.score}/200`;
+
+                    leaderboardBox.appendChild(item);
+                });
+
+            wishes.forEach((wish, index) => {
+
+    const ornament = document.createElement("button");
+
+    const colors = ["🔴", "🟡", "🔵", "🟢", "🟣"];
+
+    ornament.className = "wish-ornament";
+     const shortWish = wish.message.length > 45
+    ? wish.message.slice(0, 45) + "..."
+    : wish.message;
+
+ornament.textContent = wish.name + "\n" + shortWish;
+
+    ornament.title = "Read " + wish.name + "'s wish";
+
+    ornament.onclick = () => {
+        alert("❤️ " + wish.name + "\n\n" + wish.message);
+    };
+
+    wishesBox.appendChild(ornament);
+
+});
+            if (leaderboard.length === 0) {
+                leaderboardBox.textContent = "Waiting for players...";
+            }
+
+            if (wishes.length === 0) {
+                wishesBox.textContent = "Waiting for Christmas wishes...";
+            }
+        }
+
+        updateTV();
+
+        setInterval(updateTV, 3000);
+
+    </script>
+
+</body>
+</html>
